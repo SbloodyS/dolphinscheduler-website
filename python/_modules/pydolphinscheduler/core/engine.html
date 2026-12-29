@@ -102,11 +102,9 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">py4j.protocol</span><span class="w"> </span><span class="kn">import</span> <span class="n">Py4JJavaError</span>
-
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_default_client</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.task</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchTask</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyDSParamException</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.java_gateway</span><span class="w"> </span><span class="kn">import</span> <span class="n">gateway</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyDSApiException</span><span class="p">,</span> <span class="n">PyDSParamException</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ProgramType</span><span class="p">(</span><span class="nb">str</span><span class="p">):</span>
@@ -145,18 +143,15 @@
 <div class="viewcode-block" id="Engine.get_resource_info">
 <a class="viewcode-back" href="../../../api.html#pydolphinscheduler.core.Engine.get_resource_info">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_resource_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">program_type</span><span class="p">,</span> <span class="n">main_package</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get resource info from java gateway, contains resource id, name."""</span>
+<span class="w">        </span><span class="sd">"""Get resource info from REST API, contains resource id, name."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resource</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resource</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_resource</span> <span class="o">=</span> <span class="n">gateway</span><span class="o">.</span><span class="n">get_resources_file_info</span><span class="p">(</span>
-                    <span class="n">program_type</span><span class="p">,</span> <span class="n">main_package</span>
-                <span class="p">)</span>
-            <span class="c1"># Handler source do not exists error, for now we just terminate the process.</span>
-            <span class="k">except</span> <span class="n">Py4JJavaError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">ex</span><span class="o">.</span><span class="n">java_exception</span><span class="p">))</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resource</span></div>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span><span class="o">.</span><span class="n">client</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span> <span class="k">else</span> <span class="n">get_default_client</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_resource</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">get_file_info</span><span class="p">(</span><span class="n">main_package</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">PyDSApiException</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">ex</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">ex</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resource</span></div>
 
 
 <div class="viewcode-block" id="Engine.get_jar_id">

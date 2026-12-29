@@ -122,13 +122,11 @@ Separating PyDolphinScheduler from DolphinScheduler can make CI run faster in bo
 <p>At Nov 7, 2022 we seperated PyDolphinScheduler. And before that, PyDolphinScheduler have the same version with DolphinScheduler.
 So the version of PyDolphinScheduler is the same as DolphinScheduler, for example PyDolphinScheduler 2.0.5 is matched with
 DolphinScheduler 2.0.5. For more details about why we seperated PyDolphinScheduler, please refer to <a class="reference internal" href="#history">History</a>.</p>
-<p>After being separated from the DolphinScheduler repository, PyDolphinScheduler will be released independently,
-and the version of PyDolphinScheduler will not correspond to the version of DolphinScheduler, which means some
-of the PyDolphinScheduler versions will correspond to multiple DolphinScheduler versions when there is no
-change in the PythonGateway code. While part of the code of PyDolphinScheduler will only correspond to one
-version of DolphinScheduler, if the code of the next version of
-<a class="reference external" href="https://github.com/apache/dolphinscheduler/blob/dev/dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/python/PythonGateway.java">PythonGateway</a>
-has changed.</p>
+<p>After being separated from the DolphinScheduler repository, PyDolphinScheduler is released independently.
+Starting from the REST API client architecture, PyDolphinScheduler communicates directly with
+DolphinScheduler’s REST API via <code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> and <code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code> (automatically supporting both
+3.4+/dev <code class="docutils literal notranslate"><span class="pre">workflow-definition</span></code> endpoints and 3.2/3.3 <code class="docutils literal notranslate"><span class="pre">process-definition</span></code> endpoints) instead of
+the legacy Py4J <code class="docutils literal notranslate"><span class="pre">PythonGateway</span></code> service.</p>
 <p>We will release PyDolphinScheduler version <strong>4.0.0</strong> as the first version after we seperated, so please be ware of when you
 use PyDolphinScheduler above version 4.0.0.</p>
 <table class="docutils align-default">
@@ -184,7 +182,7 @@ then go and see <a class="reference internal" href="tutorial.html"><span class="
 <li class="toctree-l2"><a class="reference internal" href="start.html#installing-python">Installing Python</a></li>
 <li class="toctree-l2"><a class="reference internal" href="start.html#installing-pydolphinscheduler">Installing PyDolphinScheduler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="start.html#installing-pydolphinscheduler-in-dev-branch">Installing PyDolphinScheduler In DEV Branch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="start.html#start-python-gateway-service">Start Python Gateway Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start.html#start-dolphinscheduler-api-server">Start DolphinScheduler API Server</a></li>
 <li class="toctree-l2"><a class="reference internal" href="start.html#run-an-example">Run an Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="start.html#what-s-more">What’s More</a></li>
 </ul>
@@ -250,6 +248,8 @@ then go and see <a class="reference internal" href="tutorial.html"><span class="
 </li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-pydolphinscheduler.core">Core</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-pydolphinscheduler.client">Client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-pydolphinscheduler.api">Domain API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-pydolphinscheduler.models">Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-pydolphinscheduler.tasks">Tasks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-pydolphinscheduler.constants">Constants</a></li>

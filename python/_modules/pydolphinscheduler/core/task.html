@@ -110,6 +110,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">getLogger</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler</span><span class="w"> </span><span class="kn">import</span> <span class="n">configuration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_default_client</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Delimiter</span><span class="p">,</span>
     <span class="n">IsCache</span><span class="p">,</span>
@@ -124,7 +125,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.resource_plugin</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourcePlugin</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.workflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">Workflow</span><span class="p">,</span> <span class="n">WorkflowContext</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyDSParamException</span><span class="p">,</span> <span class="n">PyResPluginException</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.java_gateway</span><span class="w"> </span><span class="kn">import</span> <span class="n">gateway</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Base</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.utils.date</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta2timeout</span>
 
@@ -537,21 +537,18 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_deps</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">upstream</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
-    <span class="c1"># TODO code should better generate in bulk mode when :ref: workflow run submit or start</span>
 <div class="viewcode-block" id="Task.gen_code_and_version">
 <a class="viewcode-back" href="../../../api.html#pydolphinscheduler.core.Task.gen_code_and_version">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">gen_code_and_version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Generate task code and version from java gateway.</span>
+<span class="w">        </span><span class="sd">"""Generate task code and version via DolphinScheduler REST API.</span>
 
-<span class="sd">        If task name do not exists in workflow before, if will generate new code and version id</span>
-<span class="sd">        equal to 0 by java gateway, otherwise if will return the exists code and version.</span>
+<span class="sd">        If task name does not exist in workflow before, it will generate new code and version</span>
+<span class="sd">        equal to 0, otherwise it will return the existing code and version.</span>
 <span class="sd">        """</span>
-        <span class="c1"># TODO get code from specific project workflow and task name</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">gateway</span><span class="o">.</span><span class="n">get_code_and_version</span><span class="p">(</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span><span class="o">.</span><span class="n">client</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span> <span class="k">else</span> <span class="n">get_default_client</span><span class="p">()</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">workflows</span><span class="o">.</span><span class="n">get_code_and_version</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span><span class="o">.</span><span class="n">_project</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
         <span class="p">)</span>
-        <span class="c1"># result = gateway.entry_point.genTaskCodeList(DefaultTaskCodeNum.DEFAULT)</span>
-        <span class="c1"># gateway_result_checker(result)</span>
         <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"code"</span><span class="p">),</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"version"</span><span class="p">)</span></div>
 
 
@@ -560,7 +557,8 @@
 <span class="w">        </span><span class="sd">"""Convert environment name to code."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_environment_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
-        <span class="k">return</span> <span class="n">gateway</span><span class="o">.</span><span class="n">query_environment_info</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_environment_name</span><span class="p">)</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span><span class="o">.</span><span class="n">client</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span> <span class="k">else</span> <span class="n">get_default_client</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">environments</span><span class="o">.</span><span class="n">get_code_by_name</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_environment_name</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">local_params</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>

@@ -100,6 +100,8 @@
 
 <span class="sd">"""Exceptions for pydolphinscheduler."""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
 
 <div class="viewcode-block" id="PyDSBaseException">
 <a class="viewcode-back" href="../../api.html#pydolphinscheduler.exceptions.PyDSBaseException">[docs]</a>
@@ -122,10 +124,42 @@
 
 
 
+<div class="viewcode-block" id="PyDSApiException">
+<a class="viewcode-back" href="../../api.html#pydolphinscheduler.exceptions.PyDSApiException">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PyDSApiException</span><span class="p">(</span><span class="n">PyDSBaseException</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Exception for pydolphinscheduler REST API error."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+        <span class="n">code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">status_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">msg</span> <span class="o">=</span> <span class="n">msg</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="n">code</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">status_code</span> <span class="o">=</span> <span class="n">status_code</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="PyDSAuthException">
+<a class="viewcode-back" href="../../api.html#pydolphinscheduler.exceptions.PyDSAuthException">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PyDSAuthException</span><span class="p">(</span><span class="n">PyDSApiException</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Exception for pydolphinscheduler authentication or authorization error."""</span></div>
+
+
+
+<div class="viewcode-block" id="PyDSNotFoundException">
+<a class="viewcode-back" href="../../api.html#pydolphinscheduler.exceptions.PyDSNotFoundException">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PyDSNotFoundException</span><span class="p">(</span><span class="n">PyDSApiException</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Exception for pydolphinscheduler resource not found error."""</span></div>
+
+
+
 <div class="viewcode-block" id="PyDSJavaGatewayException">
 <a class="viewcode-back" href="../../api.html#pydolphinscheduler.exceptions.PyDSJavaGatewayException">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">PyDSJavaGatewayException</span><span class="p">(</span><span class="n">PyDSBaseException</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Exception for pydolphinscheduler Java gateway error."""</span></div>
+<span class="k">class</span><span class="w"> </span><span class="nc">PyDSJavaGatewayException</span><span class="p">(</span><span class="n">PyDSApiException</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Deprecated alias for :class:`PyDSApiException`."""</span></div>
 
 
 

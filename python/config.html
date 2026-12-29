@@ -121,14 +121,14 @@ ways, <a class="reference external" href="bybash">Bash</a> and <a class="referen
 <h3>By Bash<a class="headerlink" href="#by-bash" title="Link to this heading"></a></h3>
 <p>Setting environment variables via <cite>Bash</cite> is the most straightforward and easiest way. We give some examples about
 how to change them by Bash.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Modify Java Gateway Address</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_JAVA_GATEWAY_ADDRESS</span><span class="o">=</span><span class="s2">"192.168.1.1"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Modify DolphinScheduler REST API URL</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_API_URL</span><span class="o">=</span><span class="s2">"http://192.168.1.1:12345/dolphinscheduler"</span>
 
 <span class="c1"># Modify Workflow Default User</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_WORKFLOW_USER</span><span class="o">=</span><span class="s2">"custom-user"</span>
 </pre></div>
 </div>
-<p>After executing the commands above, both <code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_ADDRESS</span></code> and <code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_USER</span></code> will be changed.
+<p>After executing the commands above, both <code class="docutils literal notranslate"><span class="pre">PYDS_API_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_USER</span></code> will be changed.
 The next time you execute and submit your workflow, it will submit to host <cite>192.168.1.1</cite>, and with workflow’s user
 named <cite>custom-user</cite>.</p>
 </section>
@@ -139,8 +139,8 @@ variables via Python <code class="docutils literal notranslate"><span class="pre
 <a class="reference external" href="bybash">Bash</a>. It will take effect the next time you run your workflow, and call workflow <code class="docutils literal notranslate"><span class="pre">run</span></code> or <code class="docutils literal notranslate"><span class="pre">submit</span></code>
 method next to <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> statement.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="c1"># Modify Java Gateway Address</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYDS_JAVA_GATEWAY_ADDRESS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"192.168.1.1"</span>
+<span class="c1"># Modify DolphinScheduler REST API URL</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYDS_API_URL"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"http://192.168.1.1:12345/dolphinscheduler"</span>
 
 <span class="c1"># Modify Workflow Default User</span>
 <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYDS_WORKFLOW_USER"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"custom-user"</span>
@@ -158,58 +158,67 @@ method next to <code class="docutils literal notranslate"><span class="pre">os.e
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td rowspan="4"><p>Java Gateway</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_AUTH_TOKEN</span></code></p></td>
-<td><p>Default Java gateway auth token, should changed to custom value when deploy in public network or in production.</p></td>
+<tr class="row-even"><td rowspan="7"><p>REST API</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_URL</span></code></p></td>
+<td><p>Base URL of DolphinScheduler REST API server (default <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:12345/dolphinscheduler</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_ADDRESS</span></code></p></td>
-<td><p>Default Java gateway address, will use its value when it is set.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code></p></td>
+<td><p>Access token generated in DolphinScheduler UI (recommended for production).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_PORT</span></code></p></td>
-<td><p>Default Java gateway port, will use its value when it is set.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_USERNAME</span></code></p></td>
+<td><p>Username for <code class="docutils literal notranslate"><span class="pre">/login</span></code> session authentication when <code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code> is not set.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_AUTO_CONVERT</span></code></p></td>
-<td><p>Default boolean Java gateway auto convert, will use its value when it is set.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_PASSWORD</span></code></p></td>
+<td><p>Password for <code class="docutils literal notranslate"><span class="pre">/login</span></code> session authentication when <code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code> is not set.</p></td>
 </tr>
-<tr class="row-even"><td rowspan="5"><p>Default User</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_TIMEOUT</span></code></p></td>
+<td><p>HTTP request timeout in seconds (default <code class="docutils literal notranslate"><span class="pre">30</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_VERIFY_SSL</span></code></p></td>
+<td><p>Whether to verify TLS/SSL certificates (default <code class="docutils literal notranslate"><span class="pre">true</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_DIALECT</span></code></p></td>
+<td><p>API dialect: <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">v4</span></code> (3.4+/dev), or <code class="docutils literal notranslate"><span class="pre">v3</span></code> (3.2/3.3).</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="5"><p>Default User</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_NAME</span></code></p></td>
 <td><p>Default user name, will use when user’s <code class="docutils literal notranslate"><span class="pre">name</span></code> when does not specify.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_PASSWORD</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_PASSWORD</span></code></p></td>
 <td><p>Default user password, will use when user’s <code class="docutils literal notranslate"><span class="pre">password</span></code> when does not specify.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_EMAIL</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_EMAIL</span></code></p></td>
 <td><p>Default user email, will use when user’s <code class="docutils literal notranslate"><span class="pre">email</span></code> when does not specify.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_PHONE</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_PHONE</span></code></p></td>
 <td><p>Default user phone, will use when user’s <code class="docutils literal notranslate"><span class="pre">phone</span></code> when does not specify.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_STATE</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_STATE</span></code></p></td>
 <td><p>Default user state, will use when user’s <code class="docutils literal notranslate"><span class="pre">state</span></code> when does not specify.</p></td>
 </tr>
-<tr class="row-odd"><td rowspan="8"><p>Default Workflow</p></td>
+<tr class="row-even"><td rowspan="8"><p>Default Workflow</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_PROJECT</span></code></p></td>
 <td><p>Default workflow project name, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">project</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_USER</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_USER</span></code></p></td>
 <td><p>Default workflow user, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">user</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_QUEUE</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_QUEUE</span></code></p></td>
 <td><p>Default workflow queue, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">queue</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_WORKER_GROUP</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_WORKER_GROUP</span></code></p></td>
 <td><p>Default workflow worker group, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">worker_group</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_RELEASE_STATE</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_RELEASE_STATE</span></code></p></td>
 <td><p>Default workflow release state, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">release_state</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_TIME_ZONE</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_TIME_ZONE</span></code></p></td>
 <td><p>Default workflow worker group, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">timezone</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_WARNING_TYPE</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_WARNING_TYPE</span></code></p></td>
 <td><p>Default workflow warning type, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">warning_type</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_EXECUTION_TYPE</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_EXECUTION_TYPE</span></code></p></td>
 <td><p>Default workflow execution type, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">execution_type</span></code>.</p></td>
 </tr>
 </tbody>
@@ -253,35 +262,33 @@ Both <cite>–get</cite> and <cite>–set</cite> could be called one or more tim
 node of the configuration but could get the parent configuration, there are simple examples below:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get single configuration in the leaf node,</span>
 <span class="c1"># The output look like below:</span>
-<span class="c1"># java_gateway.address = 127.0.0.1</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>java_gateway.address
+<span class="c1"># api.url = http://127.0.0.1:12345/dolphinscheduler</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>api.url
 
 <span class="c1"># Get multiple configuration in the leaf node,</span>
 <span class="c1"># The output look like below:</span>
-<span class="c1"># java_gateway.address = 127.0.0.1</span>
-<span class="c1"># java_gateway.port = 25333</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>java_gateway.address<span class="w"> </span>--get<span class="w"> </span>java_gateway.port
+<span class="c1"># api.url = http://127.0.0.1:12345/dolphinscheduler</span>
+<span class="c1"># api.timeout = 30</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>api.url<span class="w"> </span>--get<span class="w"> </span>api.timeout
 
 
-<span class="c1"># Get parent configuration which contain multiple leaf nodes,</span>
-<span class="c1"># The output look like below:</span>
-<span class="c1"># java_gateway = ordereddict([('address', '127.0.0.1'), ('port', 25333), ('auto_convert', True)])</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>java_gateway
+<span class="c1"># Get parent configuration which contain multiple leaf nodes</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>api
 
 <span class="c1"># Set single configuration,</span>
 <span class="c1"># The output look like below:</span>
 <span class="c1"># Set configuration done.</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>java_gateway.address<span class="w"> </span><span class="m">192</span>.168.1.1
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>api.url<span class="w"> </span>http://192.168.1.1:12345/dolphinscheduler
 
 <span class="c1"># Set multiple configuration</span>
 <span class="c1"># The output look like below:</span>
 <span class="c1"># Set configuration done.</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>java_gateway.address<span class="w"> </span><span class="m">192</span>.168.1.1<span class="w"> </span>--set<span class="w"> </span>java_gateway.port<span class="w"> </span><span class="m">25334</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>api.url<span class="w"> </span>http://192.168.1.1:12345/dolphinscheduler<span class="w"> </span>--set<span class="w"> </span>api.timeout<span class="w"> </span><span class="m">60</span>
 
 <span class="c1"># Set configuration not in leaf node will fail</span>
 <span class="c1"># The output look like below:</span>
 <span class="c1"># Raise error.</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>java_gateway<span class="w"> </span><span class="m">192</span>.168.1.1,25334,True
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>api<span class="w"> </span>http://192.168.1.1:12345/dolphinscheduler,60
 </pre></div>
 </div>
 <p>For more information about our CLI, you could see document <a class="reference internal" href="cli.html"><span class="doc">Command Line Interface</span></a>.</p>
@@ -289,24 +296,26 @@ pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<sp
 <section id="all-configurations-in-file">
 <h3>All Configurations in File<a class="headerlink" href="#all-configurations-in-file" title="Link to this heading"></a></h3>
 <p>Here are all our configurations for pydolphinscheduler.</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setting about Java gateway server</span>
-<span class="nt">java_gateway</span><span class="p">:</span>
-<span class="w">  </span><span class="c1"># Authentication token for connection from python api to python gateway server. Should be changed the default value</span>
-<span class="w">  </span><span class="c1"># when you deploy in public network.</span>
-<span class="w">  </span><span class="nt">auth_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jwUDzpLsNKEFER4*a8gruBH_GsAurNxU7A@Xc</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setting about DolphinScheduler REST API server</span>
+<span class="nt">api</span><span class="p">:</span>
+<span class="w">  </span><span class="c1"># Base URL of DolphinScheduler API server</span>
+<span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://127.0.0.1:12345/dolphinscheduler</span>
 
-<span class="w">  </span><span class="c1"># The address of Python gateway server start. Set its value to `0.0.0.0` if your Python API run in different</span>
-<span class="w">  </span><span class="c1"># between Python gateway server. It could be be specific to other address like `127.0.0.1` or `localhost`</span>
-<span class="w">  </span><span class="nt">address</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
+<span class="w">  </span><span class="c1"># Access token generated from DolphinScheduler UI Security -&gt; Token manage (recommended for production)</span>
+<span class="w">  </span><span class="nt">token</span><span class="p">:</span>
 
-<span class="w">  </span><span class="c1"># The port of Python gateway server start. Define which port you could connect to Python gateway server from</span>
-<span class="w">  </span><span class="c1"># Python API models.</span>
-<span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25333</span>
+<span class="w">  </span><span class="c1"># Username and password used for session login when `token` is not set</span>
+<span class="w">  </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
+<span class="w">  </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dolphinscheduler123</span>
 
-<span class="w">  </span><span class="c1"># Whether automatically convert Python objects to Java Objects. Default value is ``True``. There is some</span>
-<span class="w">  </span><span class="c1"># performance lost when set to ``True`` but for now pydolphinscheduler do not handle the convert issue between</span>
-<span class="w">  </span><span class="c1"># java and Python, mark it as TODO item in the future.</span>
-<span class="w">  </span><span class="nt">auto_convert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="c1"># Request timeout in seconds</span>
+<span class="w">  </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
+
+<span class="w">  </span><span class="c1"># Whether to verify TLS/SSL certificates</span>
+<span class="w">  </span><span class="nt">verify_ssl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="w">  </span><span class="c1"># API dialect: auto, v4 (3.4+/dev), or v3 (3.2/3.3)</span>
+<span class="w">  </span><span class="nt">dialect</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span>
 
 <span class="c1"># Setting about dolphinscheduler default value, will use the value set below if property do not set, which</span>
 <span class="c1"># including ``user``, ``workflow`` </span>
